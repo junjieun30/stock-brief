@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#eeece7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1b19" media="(prefers-color-scheme: dark)">
+<title>해외 시장 브리핑 · 2026-12-22</title>
+<style>
+  /* 안도 다다오에서 빌려온 것들 — 노출 콘크리트의 따뜻한 회백색, 목탄색 잉크,
+     직각에 가까운 기하, 그림자 대신 가는 선과 여백. 색은 재료의 색만 쓴다. */
+  :root{
+    --bg:#eeece7;            /* 콘크리트 — 따뜻한 회백 */
+    --panel:#f7f6f2;         /* 한 톤 밝은 면 */
+    --line:#d9d5cc;          /* 거푸집 이음새 같은 가는 선 */
+    --ink:#2b2925;           /* 목탄 */
+    --muted:#807b71;         /* 마른 콘크리트 */
+    --up:#a4442c;            /* 산화한 벽돌 — 상승 */
+    --down:#44586e;          /* 쇳빛 남색 — 하락 */
+    --flat:#8f8a80;
+    --accent:#55504a;        /* 액센트도 무채색에 가깝게. 색이 아니라 농도로 말한다 */
+    --shadow:0 1px 0 rgba(43,41,37,.05);
+    --radius:2px;            /* 직각에 가까운 모서리 */
+    --radius-lg:3px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#1c1b19; --panel:#242220; --line:#3a3733; --ink:#e4e1da; --muted:#95908a;
+           --up:#cf7a5f; --down:#8ba3bd; --flat:#87827a; --accent:#b5afa4; --shadow:none; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable","Pretendard","Malgun Gothic",-apple-system,"Segoe UI",sans-serif;
+    font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+  header{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:22px}
+  h1{font-size:22px;margin:0;letter-spacing:.02em;font-weight:700}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink);font-weight:600}
+  h2{font-size:13px;margin:40px 0 14px;letter-spacing:.14em;font-weight:600;
+     display:flex;align-items:center;gap:9px}
+  h2::before{content:"";width:10px;height:2px;background:var(--ink)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+  .summary{padding:20px 22px;white-space:pre-wrap}
+  .summary strong{display:block;margin-top:14px;margin-bottom:2px;font-size:12.5px;color:var(--muted);
+    letter-spacing:.04em}
+  .disclaimer{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+    font-size:12px;color:var(--muted);white-space:normal}
+  .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(178px,1fr))}
+  .tile{padding:13px 15px;background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+  .tile .n{font-size:12.5px;color:var(--muted);margin-bottom:5px}
+  .tile .p{font-size:20px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .tile .c{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--flat)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-lg);
+    background:var(--panel);box-shadow:var(--shadow)}
+  th,td{padding:10px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+  th{font-size:12px;font-weight:600;color:var(--muted)}
+  th:first-child,td:first-child{text-align:left}
+  tbody tr:last-child td{border-bottom:none}
+  td.num{font-variant-numeric:tabular-nums}
+  .sym{color:var(--muted);font-size:12px;margin-left:6px}
+  .bars{display:grid;gap:7px}
+  .bar{display:grid;grid-template-columns:104px 1fr 82px;align-items:center;gap:10px;font-size:13.5px}
+  .track{position:relative;height:20px;background:color-mix(in srgb,var(--line) 60%,transparent);
+    border-radius:var(--radius)}
+  .track i{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--line)}
+  .fill{position:absolute;top:2px;bottom:2px;border-radius:var(--radius)}
+  .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+  .pos{position:relative;width:84px;height:6px;
+    background:color-mix(in srgb,var(--line) 70%,transparent);
+    border-radius:3px;display:inline-block;vertical-align:middle}
+  .pos b{position:absolute;top:-2px;width:2px;height:10px;background:var(--accent);border-radius:1px}
+  .news{list-style:none;margin:0;padding:0}
+  .news li{padding:13px 18px;border-bottom:1px solid var(--line)}
+  .news li:last-child{border-bottom:none}
+  .news a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.5}
+  .news a:hover{color:var(--accent)}
+  .news .sub{margin-top:4px;font-size:12px;color:var(--muted);line-height:1.5;
+    white-space:normal;word-break:break-word}
+  .tag{display:inline-block;padding:1px 7px;border:1px solid var(--line);border-radius:var(--radius);
+    color:var(--muted);font-size:11px;font-weight:600;margin-right:6px;letter-spacing:.03em}
+  /* --- 상단 고정 섹션 내비 + 설치/맨위로 버튼 --- */
+  .snav{position:sticky;top:0;z-index:50;display:flex;gap:6px;overflow-x:auto;
+    margin:0 -20px 6px;padding:10px 20px;background:var(--bg);
+    border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .snav::-webkit-scrollbar{display:none}
+  .snav a{flex:0 0 auto;padding:6px 13px;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--panel);color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:600;
+    letter-spacing:.02em;white-space:nowrap}
+  .snav a.cur{border-color:var(--ink);color:var(--ink)}
+  .install{margin-left:auto;padding:7px 14px;border:1px solid var(--ink);border-radius:var(--radius);
+    background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:700;cursor:pointer;
+    font-family:inherit}
+  .totop{position:fixed;right:18px;bottom:18px;z-index:60;width:42px;height:42px;
+    border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--panel);
+    color:var(--ink);font-size:17px;cursor:pointer;opacity:0;pointer-events:none;
+    transition:opacity .2s;box-shadow:0 2px 10px rgba(43,41,37,.12)}
+  .totop.show{opacity:1;pointer-events:auto}
+  @media (max-width:620px){
+    .wrap{padding:16px 14px 70px}
+    .snav{margin:0 -14px 6px;padding:9px 14px}
+    h2{margin:30px 0 12px}
+    .reflect{margin-top:44px}
+  }
+  /* --- 장 여는 시간 (접이식) --- */
+  .fold summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .fold summary::-webkit-details-marker{display:none}
+  .fold h2.infold{margin-bottom:0}
+  .fold[open] h2.infold{margin-bottom:14px}
+  .chev{margin-left:2px;color:var(--muted);font-size:11px;transition:transform .15s}
+  .fold[open] .chev{transform:rotate(180deg)}
+  .krnote{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.02em}
+  .hours{list-style:none;margin:0;padding:0}
+  .hours li{display:grid;grid-template-columns:14px 168px 1fr auto;gap:10px;align-items:center;
+    padding:9px 16px;border-bottom:1px solid var(--line);font-size:13.5px}
+  .hours li:last-child{border-bottom:none}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--line)}
+  .dot.on{background:var(--up)}
+  .mname{font-weight:600}
+  .mhours{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .mstate{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .mstate.on{color:var(--up)}
+  @media (max-width:560px){
+    .hours li{grid-template-columns:14px 1fr auto;font-size:13px}
+    .mhours{grid-column:2 / -1;grid-row:2;font-size:12px}
+  }
+  .secnote{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:13.5px;line-height:1.8;color:var(--ink);opacity:.9;word-break:keep-all}
+  .secnote b{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.12em;
+    margin-bottom:5px;font-weight:700}
+  /* --- 급등락 알림 --- */
+  .alerts{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}
+  .alert{display:flex;align-items:center;gap:9px;padding:10px 15px;border-radius:var(--radius-lg);
+    background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);font-size:14px}
+  .alert.up{border-left:3px solid var(--up)} .alert.down{border-left:3px solid var(--down)}
+  .alert .nm{font-weight:600} .alert .pc{font-weight:700;font-variant-numeric:tabular-nums}
+  /* --- 일정 --- */
+  .cal{list-style:none;margin:0;padding:0}
+  .cal li{display:grid;grid-template-columns:74px 1fr;gap:14px;align-items:baseline;
+    padding:12px 18px;border-bottom:1px solid var(--line)}
+  .cal li:last-child{border-bottom:none}
+  .dday{font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+  .dday.soon{color:var(--up)}
+  .cal .t{font-weight:600;font-size:14.5px}
+  .cal .d{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .kind{display:inline-block;padding:0 6px;border-radius:var(--radius);font-size:11px;font-weight:600;
+    margin-left:7px;background:color-mix(in srgb,var(--muted) 15%,transparent);color:var(--muted)}
+  /* --- 종목별 뉴스 --- */
+  .tnews{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+  .tn{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);
+    box-shadow:var(--shadow);padding:13px 16px}
+  .tn h3{margin:0 0 8px;font-size:13px;display:flex;align-items:baseline;gap:7px}
+  .tn h3 .pc{font-size:12px;font-variant-numeric:tabular-nums}
+  .tn a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.5;
+    margin-bottom:6px}
+  .tn a:last-child{margin-bottom:0}
+  .tn a:hover{color:var(--accent)}
+  .tn .src{color:var(--muted);font-size:11.5px}
+  /* --- 오늘의 공부 --- */
+  .learn{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .lc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);
+    box-shadow:var(--shadow);padding:16px 18px}
+  .lc .badge{display:inline-block;padding:2px 9px;border-radius:var(--radius);font-size:11px;font-weight:700;
+    background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent);margin-bottom:9px}
+  .lc h3{margin:0 0 7px;font-size:17px;letter-spacing:-.01em}
+  .lc p{margin:0 0 9px;font-size:14px;line-height:1.65}
+  .lc .why{margin:0;padding-top:9px;border-top:1px dashed var(--line);
+    font-size:13.5px;color:var(--muted);line-height:1.65}
+  /* --- 내일의 기술 : 데이터 카드들과 다른 호흡. 책 한 페이지처럼 --- */
+  .reflect{margin:64px 0 8px;padding:52px 44px;border-radius:0;
+    background:var(--panel);
+    border:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+  .rlabel{font-size:11px;letter-spacing:.3em;color:var(--muted);font-weight:700;
+    margin-bottom:30px;text-align:center}
+  .bpart{font-size:12.5px;color:var(--muted);text-align:center;margin-bottom:10px}
+  .btitle{margin:0 0 8px;font-size:24px;letter-spacing:-.01em;text-align:center;
+    font-weight:800;word-break:keep-all}
+  .bsub{font-size:14.5px;color:var(--muted);text-align:center;margin-bottom:14px;word-break:keep-all}
+  .bhorizon{display:block;width:fit-content;margin:0 auto 30px;padding:3px 12px;border-radius:var(--radius);
+    font-size:11.5px;font-weight:700;letter-spacing:.02em;
+    background:transparent;border:1px solid var(--line);color:var(--muted)}
+  .bhorizon.now{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+  .bbody{max-width:620px;margin:0 auto}
+  .bbody p{margin:0 0 20px;font-size:15.5px;line-height:2.0;font-weight:430;word-break:keep-all;
+    text-indent:1em}
+  .bbody p:first-child{text-indent:0}
+  .bbody p:first-child::first-letter{font-size:1.35em;font-weight:700;color:var(--ink)}
+  .bnotes{max-width:620px;margin:30px auto 0;padding-top:26px;
+    border-top:1px solid var(--line);
+    display:grid;gap:18px}
+  .bnote b{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.12em;
+    margin-bottom:5px}
+  .bnote p{margin:0;font-size:13.5px;line-height:1.8;color:var(--ink);opacity:.88;
+    word-break:keep-all}
+  .bmore{max-width:620px;margin:28px auto 0;display:flex;flex-wrap:wrap;gap:10px;
+    justify-content:center}
+  .bmore a{padding:10px 18px;border:1px solid var(--ink);border-radius:var(--radius);
+    text-decoration:none;font-size:13px;font-weight:700;color:var(--bg);background:var(--ink)}
+  .bmore a.tocol{background:transparent;color:var(--ink)}
+  .bfoot{max-width:620px;margin:26px auto 0;font-size:11.5px;color:var(--muted);
+    text-align:center;opacity:.85}
+  @media (max-width:620px){
+    .reflect{padding:34px 22px}
+    .btitle{font-size:21px}
+    .bbody p{font-size:15px}
+  }
+  .warn{padding:8px 16px;font-size:13px;color:var(--muted)}
+  .cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+  footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--muted);line-height:1.7}
+  footer .archive{color:var(--accent);text-decoration:none;font-size:13px;font-weight:600}
+  footer .archive:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>해외 시장 데일리 브리핑</h1>
+  <div class="meta">시장 기준일 <b>2026-12-22</b>
+    · 생성 2026-12-23 01:17 KST</div>
+  <button id="install-btn" class="install" hidden>📲 앱으로 설치</button>
+</header>
+
+<nav class="snav" id="snav" aria-label="섹션 바로가기"></nav>
+
+
+
+<details class="fold">
+<summary><h2 class="infold">장 여는 시간 <span class="krnote">한국시간 · 탭해서 펼치기</span><span class="chev">▾</span></h2></summary>
+<div class="card">
+<ul class="hours" id="market-hours"></ul>
+</div>
+</details>
+<script>
+(function () {
+  // 미국 서머타임: 3월 둘째 일요일 ~ 11월 첫째 일요일 (현지 기준)
+  function nthSunday(year, month, nth) {          // month: 0-based
+    var d = new Date(Date.UTC(year, month, 1));
+    var first = (7 - d.getUTCDay()) % 7 + 1;      // 첫 일요일 날짜
+    return first + (nth - 1) * 7;
+  }
+  function usDST(nowUTC) {
+    var y = nowUTC.getUTCFullYear();
+    var start = Date.UTC(y, 2, nthSunday(y, 2, 2), 7);    // 3월 둘째 일 02:00 EST = 07:00 UTC
+    var end   = Date.UTC(y, 10, nthSunday(y, 10, 1), 6);  // 11월 첫째 일 02:00 EDT = 06:00 UTC
+    return nowUTC >= start && nowUTC < end;
+  }
+  function euDST(nowUTC) {                                 // 3월 마지막 일 ~ 10월 마지막 일 01:00 UTC
+    var y = nowUTC.getUTCFullYear();
+    var lastSun = function (m) { var d = new Date(Date.UTC(y, m + 1, 0)); return d.getUTCDate() - d.getUTCDay(); };
+    return nowUTC >= Date.UTC(y, 2, lastSun(2), 1) && nowUTC < Date.UTC(y, 9, lastSun(9), 1);
+  }
+
+  var now = new Date();
+  var dst = usDST(now), edst = euDST(now);
+
+  // 각 시장의 세션을 한국시간 분(minute) 구간으로 정의. 자정을 넘으면 두 구간으로 쪼갠다.
+  function span(h1, m1, h2, m2) { return [h1 * 60 + m1, h2 * 60 + m2]; }
+  var markets = [
+    { name: "한국 (KRX)", hours: "09:00 ~ 15:30", sessions: [span(9,0,15,30)] },
+    { name: "일본 (도쿄)", hours: "09:00 ~ 11:30 · 12:30 ~ 15:30", sessions: [span(9,0,11,30), span(12,30,15,30)] },
+    { name: "중국 (상해)", hours: "10:30 ~ 12:30 · 14:00 ~ 16:00", sessions: [span(10,30,12,30), span(14,0,16,0)] },
+    { name: "홍콩", hours: "10:30 ~ 13:00 · 14:00 ~ 17:00", sessions: [span(10,30,13,0), span(14,0,17,0)] },
+    edst
+      ? { name: "유럽 (런던·프랑크푸르트)", hours: "16:00 ~ 다음날 00:30", sessions: [span(16,0,24,0), span(0,0,0,30)] }
+      : { name: "유럽 (런던·프랑크푸르트)", hours: "17:00 ~ 다음날 01:30", sessions: [span(17,0,24,0), span(0,0,1,30)] },
+    dst
+      ? { name: "미국 (뉴욕·나스닥)", hours: "22:30 ~ 다음날 05:00 (서머타임)", sessions: [span(22,30,24,0), span(0,0,5,0)] }
+      : { name: "미국 (뉴욕·나스닥)", hours: "23:30 ~ 다음날 06:00", sessions: [span(23,30,24,0), span(0,0,6,0)] },
+  ];
+
+  // 지금 한국시간 (기기 시간대와 무관하게 UTC+9 로 계산)
+  var kst = new Date(now.getTime() + 9 * 3600 * 1000);
+  var mins = kst.getUTCHours() * 60 + kst.getUTCMinutes();
+  var dow = kst.getUTCDay();                                // 한국시간 요일
+  // 미국·유럽 야간 세션은 자정 이전 구간이 전날 개장분이므로 요일 판정을 단순화:
+  // 주말(토 새벽 미국장 마감 후 ~ 월 아침)만 전부 휴장 처리한다.
+  function isWeekendClosed(name) {
+    if (dow === 0) return true;                             // 일요일 전부 휴장
+    if (dow === 6) return !(name.indexOf("미국") === 0 || name.indexOf("유럽") === 0) ? true
+                        : mins >= (dst ? 300 : 360);        // 토요일: 미국·유럽 새벽 마감분만 인정
+    if (dow === 1 && (name.indexOf("미국") === 0 || name.indexOf("유럽") === 0))
+      return mins < 960;                                    // 월요일 저녁 개장 전까지는 닫힘
+    return false;
+  }
+
+  var ul = document.getElementById("market-hours");
+  markets.forEach(function (m) {
+    var open = !isWeekendClosed(m.name) && m.sessions.some(function (s) { return mins >= s[0] && mins < s[1]; });
+    var li = document.createElement("li");
+    li.innerHTML = '<span class="dot ' + (open ? "on" : "") + '"></span>'
+      + '<span class="mname">' + m.name + '</span>'
+      + '<span class="mhours">' + m.hours + '</span>'
+      + '<span class="mstate ' + (open ? "on" : "") + '">' + (open ? "개장 중" : "장 마감") + "</span>";
+    ul.appendChild(li);
+  });
+})();
+</script>
+
+<h2>주요 지수</h2>
+<div class="grid">
+  <div class="tile">
+    <div class="n">S&amp;P 500</div>
+    <div class="p">7,300.13</div>
+    <div class="c down">▼ -0.67%</div>
+  </div>
+  <div class="tile">
+    <div class="n">나스닥 종합</div>
+    <div class="p">—</div>
+    <div class="c flat">—</div>
+  </div>
+  <div class="tile">
+    <div class="n">다우존스</div>
+    <div class="p">49,737</div>
+    <div class="c down">▼ -0.13%</div>
+  </div>
+  <div class="tile">
+    <div class="n">러셀 2000</div>
+    <div class="p">2,680.93</div>
+    <div class="c down">▼ -0.55%</div>
+  </div>
+  <div class="tile">
+    <div class="n">VIX 변동성</div>
+    <div class="p">17.55</div>
+    <div class="c up">▲ +3.24%</div>
+  </div>
+</div>
+
+<h2>글로벌 증시</h2>
+<div class="grid">
+  <div class="tile">
+    <div class="n">유로스톡스50</div>
+    <div class="p">6,184.66</div>
+    <div class="c up">▲ +0.40%</div>
+  </div>
+  <div class="tile">
+    <div class="n">독일 DAX</div>
+    <div class="p">25,994</div>
+    <div class="c up">▲ +0.80%</div>
+  </div>
+  <div class="tile">
+    <div class="n">영국 FTSE100</div>
+    <div class="p">10,820</div>
+    <div class="c up">▲ +0.62%</div>
+  </div>
+  <div class="tile">
+    <div class="n">프랑스 CAC40</div>
+    <div class="p">8,283.25</div>
+    <div class="c up">▲ +0.75%</div>
+  </div>
+  <div class="tile">
+    <div class="n">스위스 SMI</div>
+    <div class="p">14,957</div>
+    <div class="c up">▲ +0.96%</div>
+  </div>
+  <div class="tile">
+    <div class="n">네덜란드 AEX</div>
+    <div class="p">1,126.97</div>
+    <div class="c up">▲ +0.56%</div>
+  </div>
+  <div class="tile">
+    <div class="n">스웨덴 OMX30</div>
+    <div class="p">3,325.84</div>
+    <div class="c up">▲ +0.68%</div>
+  </div>
+  <div class="tile">
+    <div class="n">캐나다 TSX</div>
+    <div class="p">34,981</div>
+    <div class="c up">▲ +0.07%</div>
+  </div>
+  <div class="tile">
+    <div class="n">일본 니케이225</div>
+    <div class="p">61,439</div>
+    <div class="c up">▲ +1.58%</div>
+  </div>
+  <div class="tile">
+    <div class="n">호주 ASX200</div>
+    <div class="p">8,890.60</div>
+    <div class="c up">▲ +0.17%</div>
+  </div>
+  <div class="tile">
+    <div class="n">한국 코스피</div>
+    <div class="p">5,290.34</div>
+    <div class="c up">▲ +2.72%</div>
+  </div>
+  <div class="tile">
+    <div class="n">홍콩 항셍</div>
+    <div class="p">22,215</div>
+    <div class="c up">▲ +0.95%</div>
+  </div>
+  <div class="tile">
+    <div class="n">중국 상해종합</div>
+    <div class="p">3,624.26</div>
+    <div class="c up">▲ +0.12%</div>
+  </div>
+</div>
+
+<h2>G10 통화</h2>
+<div class="grid">
+  <div class="tile">
+    <div class="n">유로 / 달러</div>
+    <div class="p">1.0700</div>
+    <div class="c up">▲ +0.18%</div>
+  </div>
+  <div class="tile">
+    <div class="n">파운드 / 달러</div>
+    <div class="p">1.2787</div>
+    <div class="c up">▲ +0.03%</div>
+  </div>
+  <div class="tile">
+    <div class="n">달러 / 엔</div>
+    <div class="p">161.61</div>
+    <div class="c down">▼ -0.05%</div>
+  </div>
+  <div class="tile">
+    <div class="n">달러 / 스위스프랑</div>
+    <div class="p">0.8647</div>
+    <div class="c down">▼ -0.42%</div>
+  </div>
+  <div class="tile">
+    <div class="n">달러 / 캐나다달러</div>
+    <div class="p">1.4348</div>
+    <div class="c down">▼ -0.51%</div>
+  </div>
+  <div class="tile">
+    <div class="n">호주달러 / 달러</div>
+    <div class="p">0.6502</div>
+    <div class="c up">▲ +0.58%</div>
+  </div>
+  <div class="tile">
+    <div class="n">뉴질랜드달러 / 달러</div>
+    <div class="p">0.5385</div>
+    <div class="c up">▲ +0.50%</div>
+  </div>
+  <div class="tile">
+    <div class="n">달러 / 스웨덴크로나</div>
+    <div class="p">10.515</div>
+    <div class="c down">▼ -0.17%</div>
+  </div>
+  <div class="tile">
+    <div class="n">달러 / 노르웨이크로네</div>
+    <div class="p">9.928</div>
+    <div class="c down">▼ -0.46%</div>
+  </div>
+  <div class="tile">
+    <div class="n">유로 / 원</div>
+    <div class="p">1,429.8원</div>
+    <div class="c down">▼ -0.26%</div>
+  </div>
+  <div class="tile">
+    <div class="n">엔 / 원</div>
+    <div class="p">8.25원</div>
+    <div class="c down">▼ -0.65%</div>
+  </div>
+</div>
+
+<h2>매크로 · 환율 · 원자재</h2>
+<div class="grid">
+  <div class="tile">
+    <div class="n">미국 10년물 금리</div>
+    <div class="p">5.02%</div>
+    <div class="c up">▲ +1.0bp</div>
+  </div>
+  <div class="tile">
+    <div class="n">달러인덱스(DXY)</div>
+    <div class="p">106.12</div>
+    <div class="c down">▼ -0.03%</div>
+  </div>
+  <div class="tile">
+    <div class="n">원/달러 환율</div>
+    <div class="p">1,337.18원</div>
+    <div class="c down">▼ -0.39%</div>
+  </div>
+  <div class="tile">
+    <div class="n">WTI 유가</div>
+    <div class="p">$84.67</div>
+    <div class="c up">▲ +3.33%</div>
+  </div>
+  <div class="tile">
+    <div class="n">금 선물</div>
+    <div class="p">$3,619.00</div>
+    <div class="c down">▼ -0.46%</div>
+  </div>
+  <div class="tile">
+    <div class="n">비트코인</div>
+    <div class="p">$45,277</div>
+    <div class="c up">▲ +0.65%</div>
+  </div>
+</div>
+
+<h2>섹터별 등락</h2>
+<div class="card" style="padding:16px 18px">
+  <div class="bars">
+    <div class="bar">
+      <div>에너지</div>
+      <div class="track"><i></i><span class='fill' style='left:50%;width:32.8%;background:var(--up)'></span></div>
+      <div class="v up">▲ +1.85%</div>
+    </div>
+    <div class="bar">
+      <div>필수소비재</div>
+      <div class="track"><i></i><span class='fill' style='left:50%;width:14.6%;background:var(--up)'></span></div>
+      <div class="v up">▲ +0.83%</div>
+    </div>
+    <div class="bar">
+      <div>유틸리티</div>
+      <div class="track"><i></i><span class='fill' style='left:50%;width:13.4%;background:var(--up)'></span></div>
+      <div class="v up">▲ +0.76%</div>
+    </div>
+    <div class="bar">
+      <div>커뮤니케이션</div>
+      <div class="track"><i></i><span class='fill' style='left:50%;width:9.2%;background:var(--up)'></span></div>
+      <div class="v up">▲ +0.52%</div>
+    </div>
+    <div class="bar">
+      <div>부동산</div>
+      <div class="track"><i></i><span class='fill' style='left:50%;width:9.1%;background:var(--up)'></span></div>
+      <div class="v up">▲ +0.51%</div>
+    </div>
+    <div class="bar">
+      <div>금융</div>
+      <div class="track"><i></i><span class='fill' style='left:50%;width:7.9%;background:var(--up)'></span></div>
+      <div class="v up">▲ +0.45%</div>
+    </div>
+    <div class="bar">
+      <div>헬스케어</div>
+      <div class="track"><i></i><span class='fill' style='left:50%;width:7.0%;background:var(--up)'></span></div>
+      <div class="v up">▲ +0.40%</div>
+    </div>
+    <div class="bar">
+      <div>소재</div>
+      <div class="track"><i></i><span class='fill' style='left:50%;width:2.9%;background:var(--up)'></span></div>
+      <div class="v up">▲ +0.16%</div>
+    </div>
+    <div class="bar">
+      <div>경기소비재</div>
+      <div class="track"><i></i><span class='fill' style='left:50%;width:0.5%;background:var(--up)'></span></div>
+      <div class="v up">▲ +0.03%</div>
+    </div>
+    <div class="bar">
+      <div>산업재</div>
+      <div class="track"><i></i><span class='fill' style='right:50%;width:8.0%;background:var(--down)'></span></div>
+      <div class="v down">▼ -0.45%</div>
+    </div>
+    <div class="bar">
+      <div>기술</div>
+      <div class="track"><i></i><span class='fill' style='right:50%;width:50.0%;background:var(--down)'></span></div>
+      <div class="v down">▼ -2.82%</div>
+    </div>
+  </div>
+</div>
+
+<h2>관심 종목</h2>
+<div class="tablewrap">
+<table>
+  <thead><tr>
+    <th>종목</th><th>종가</th><th>등락</th><th>52주 위치</th><th>고점 대비</th><th>거래량</th>
+  </tr></thead>
+  <tbody>
+    <tr>
+      <td>애플<span class="sym">AAPL</span></td>
+      <td class="num">341.33</td>
+      <td class="num down"><b>▼ -0.20%</b></td>
+      <td><span class='pos' title='52주 저점 대비 83%'><b style='left:83.4%'></b></span></td>
+      <td class="num down">-5.4%</td>
+      <td class="num">7.2M</td>
+    </tr>
+    <tr>
+      <td>마이크로소프트<span class="sym">MSFT</span></td>
+      <td class="num">457.52</td>
+      <td class="num down"><b>▼ -0.27%</b></td>
+      <td><span class='pos' title='52주 저점 대비 52%'><b style='left:51.6%'></b></span></td>
+      <td class="num down">-18.2%</td>
+      <td class="num">4.8M</td>
+    </tr>
+    <tr>
+      <td>엔비디아<span class="sym">NVDA</span></td>
+      <td class="num">135.43</td>
+      <td class="num down"><b>▼ -4.25%</b></td>
+      <td><span class='pos' title='52주 저점 대비 14%'><b style='left:13.7%'></b></span></td>
+      <td class="num down">-44.4%</td>
+      <td class="num">90.2M</td>
+    </tr>
+    <tr>
+      <td>알파벳<span class="sym">GOOGL</span></td>
+      <td class="num">288.46</td>
+      <td class="num down"><b>▼ -0.59%</b></td>
+      <td><span class='pos' title='52주 저점 대비 20%'><b style='left:19.7%'></b></span></td>
+      <td class="num down">-29.4%</td>
+      <td class="num">7.7M</td>
+    </tr>
+    <tr>
+      <td>아마존<span class="sym">AMZN</span></td>
+      <td class="num">271.44</td>
+      <td class="num up"><b>▲ +0.68%</b></td>
+      <td><span class='pos' title='52주 저점 대비 83%'><b style='left:82.7%'></b></span></td>
+      <td class="num down">-5.5%</td>
+      <td class="num">9.4M</td>
+    </tr>
+    <tr>
+      <td>메타<span class="sym">META</span></td>
+      <td class="num">732.04</td>
+      <td class="num up"><b>▲ +1.32%</b></td>
+      <td><span class='pos' title='52주 저점 대비 82%'><b style='left:81.6%'></b></span></td>
+      <td class="num down">-6.1%</td>
+      <td class="num">3.5M</td>
+    </tr>
+    <tr>
+      <td>테슬라<span class="sym">TSLA</span></td>
+      <td class="num">387.36</td>
+      <td class="num down"><b>▼ -1.07%</b></td>
+      <td><span class='pos' title='52주 저점 대비 46%'><b style='left:46.2%'></b></span></td>
+      <td class="num down">-21.3%</td>
+      <td class="num">8.7M</td>
+    </tr>
+    <tr>
+      <td>브로드컴<span class="sym">AVGO</span></td>
+      <td class="num">382.44</td>
+      <td class="num down"><b>▼ -4.34%</b></td>
+      <td><span class='pos' title='52주 저점 대비 48%'><b style='left:48.1%'></b></span></td>
+      <td class="num down">-22.7%</td>
+      <td class="num">8.8M</td>
+    </tr>
+    <tr>
+      <td>TSMC<span class="sym">TSM</span></td>
+      <td class="num">342.80</td>
+      <td class="num down"><b>▼ -4.26%</b></td>
+      <td><span class='pos' title='52주 저점 대비 26%'><b style='left:25.9%'></b></span></td>
+      <td class="num down">-29.7%</td>
+      <td class="num">4.1M</td>
+    </tr>
+    <tr>
+      <td>팔란티어<span class="sym">PLTR</span></td>
+      <td class="num">204.35</td>
+      <td class="num down"><b>▼ -1.30%</b></td>
+      <td><span class='pos' title='52주 저점 대비 92%'><b style='left:91.9%'></b></span></td>
+      <td class="num down">-4.0%</td>
+      <td class="num">6.1M</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h2>상승 · 하락 상위</h2>
+<div class="cols">
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>상승 상위</th><th>종가</th><th>등락</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>GILD</td>
+          <td class="num">161.49</td>
+          <td class="num up"><b>▲ +3.75%</b></td>
+        </tr>
+        <tr>
+          <td>COP</td>
+          <td class="num">136.74</td>
+          <td class="num up"><b>▲ +3.30%</b></td>
+        </tr>
+        <tr>
+          <td>EOG</td>
+          <td class="num">147.78</td>
+          <td class="num up"><b>▲ +2.93%</b></td>
+        </tr>
+        <tr>
+          <td>OXY</td>
+          <td class="num">52.37</td>
+          <td class="num up"><b>▲ +2.73%</b></td>
+        </tr>
+        <tr>
+          <td>XOM</td>
+          <td class="num">159.25</td>
+          <td class="num up"><b>▲ +2.15%</b></td>
+        </tr>
+        <tr>
+          <td>CVX</td>
+          <td class="num">208.67</td>
+          <td class="num up"><b>▲ +2.14%</b></td>
+        </tr>
+        <tr>
+          <td>CMG</td>
+          <td class="num">36.66</td>
+          <td class="num up"><b>▲ +1.61%</b></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>하락 상위</th><th>종가</th><th>등락</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>MRVL</td>
+          <td class="num">158.81</td>
+          <td class="num down"><b>▼ -9.20%</b></td>
+        </tr>
+        <tr>
+          <td>LRCX</td>
+          <td class="num">177.15</td>
+          <td class="num down"><b>▼ -7.31%</b></td>
+        </tr>
+        <tr>
+          <td>AMD</td>
+          <td class="num">469.00</td>
+          <td class="num down"><b>▼ -7.12%</b></td>
+        </tr>
+        <tr>
+          <td>AMAT</td>
+          <td class="num">296.30</td>
+          <td class="num down"><b>▼ -6.75%</b></td>
+        </tr>
+        <tr>
+          <td>KLAC</td>
+          <td class="num">137.49</td>
+          <td class="num down"><b>▼ -6.49%</b></td>
+        </tr>
+        <tr>
+          <td>INTC</td>
+          <td class="num">55.65</td>
+          <td class="num down"><b>▼ -6.00%</b></td>
+        </tr>
+        <tr>
+          <td>ARM</td>
+          <td class="num">185.99</td>
+          <td class="num down"><b>▼ -5.68%</b></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<h2>앞으로 예정된 일정</h2>
+<div class="card">
+<ul class="cal">
+  <li>
+    <span class="dday ">D-9</span>
+    <span>
+      <span class="t">미국 고용보고서 (비농업 고용)</span><span class="kind">지표</span>
+<div class="d">통상 매월 첫째 금요일 · 한국시간 밤 9시 30분</div>    </span>
+  </li>
+</ul>
+</div>
+
+<h2>주요 뉴스</h2>
+<div class="card">
+<ul class="news">
+  <li>
+    <a href="https://www.cnbc.com/2026/12/22/trump-accounts-529-plans-custodial-accounts-year-end-gifts.html" target="_blank" rel="noopener">Trump touts SpaceX stock gift. How Trump Accounts compare with 529s and custodial accounts</a>
+    <div class="sub"><span class="tag">CNBC</span>12-22 16:11 UTC · Trump touts SpaceX stock gift. How Trump Accounts compare with 529s and custodial accounts</div>
+  </li>
+  <li>
+    <a href="https://www.cnbc.com/2026/12/21/christmas-tree-sales-holiday-spending-2026.html" target="_blank" rel="noopener">Christmas tree indicator points to cautious consumer spending</a>
+    <div class="sub"><span class="tag">CNBC Finance</span>12-22 15:27 UTC · Christmas tree indicator points to cautious consumer spending</div>
+  </li>
+  <li>
+    <a href="https://news.google.com/rss/articles/CBMi4wFBVV95cUxOaldjVTV6eVZGVzhZRW9QSGtKNk1WaFJseWNQTkVUNkFyTlRnWGo4OVZCbEszbWU2S05XWVJ2WFNxSHIwdGlPZVM0T1lyQWFXal9ZSUxMOUpjcGNQVzl2ZXNGT2MxVXhlWWtWNDdvTWlPamRMTUd6Z3o2Rm5lWGRBMzlpV3lNZDRKLXl6M0VzS0hSMUxpeWRueVZocFdOU3hxWV8wN19KeU8zRFBnSzd4UF9JSGNLSV9zU2tpX3BUb0ROYW5oa2NIbE9DMUxid0lEdVJIaDhMdExZb0RheHVleFBoQQ?oc=5" target="_blank" rel="noopener">Prediction: A $5,000 Investment in Nvidia Will Be Worth This Much By the End of 2027. (But There’s 1 Caveat). - The Motley Fool</a>
+    <div class="sub"><span class="tag">Reuters</span>12-22 16:05 UTC · Prediction: A $5,000 Investment in Nvidia Will Be Worth This Much By the End of 2027. (But There’s 1 Caveat). - The Motley Fool</div>
+  </li>
+  <li>
+    <a href="https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html" target="_blank" rel="noopener">10-year yield remains above 5% as investors look ahead to a key inflation gauge</a>
+    <div class="sub"><span class="tag">CNBC</span>12-22 15:59 UTC · 10-year yield remains above 5% as investors look ahead to a key inflation gauge</div>
+  </li>
+  <li>
+    <a href="https://www.cnbc.com/2026/12/22/insurers-outlook-hurricanes-war-el-nino.html" target="_blank" rel="noopener">The price of risk: Insurers&#39; 2027 outlook amid hurricanes, war and El Niño</a>
+    <div class="sub"><span class="tag">CNBC Finance</span>12-22 05:53 UTC · The price of risk: Insurers&#39; 2027 outlook amid hurricanes, war and El Niño</div>
+  </li>
+  <li>
+    <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxQSVkzVXBweTg1SmJVVmZxV1NoODRKMkthWnhDTV9fWHZJMXdLU0ZLWG9yVWJmQTU2Q0JQWmw3b3JBTTlRVlRHWk5OalI0bTBtWGpCaFpJc3U0eXI5cXBkX1FYZHYzQWpHZWJMQ2VjRklOSlNqc0I3NUthdTdzbWFtVlo3eERnaWVydDBFdU42YkhQSXVUb1kwVFJ4dFU3d3JxcGxNWlBRMHFRaEd4cUt6RVlQak0?oc=5" target="_blank" rel="noopener">Lamb Weston: Earnings Recovery Is Taking Shape, And Valuation Is Attractive (NYSE:LW) - Seeking Alpha</a>
+    <div class="sub"><span class="tag">Reuters</span>12-22 15:51 UTC · Lamb Weston: Earnings Recovery Is Taking Shape, And Valuation Is Attractive (NYSE:LW) - Seeking Alpha</div>
+  </li>
+  <li>
+    <a href="https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html" target="_blank" rel="noopener">Chip stocks fall after House passes bill tightening AI export controls</a>
+    <div class="sub"><span class="tag">CNBC</span>12-22 15:58 UTC · Chip stocks fall after House passes bill tightening AI export controls</div>
+  </li>
+  <li>
+    <a href="https://www.cnbc.com/2026/12/17/prediction-market-small-business-hedges-risk-loss.html" target="_blank" rel="noopener">Small businesses are betting against their own losses. Here’s how it could pay off</a>
+    <div class="sub"><span class="tag">CNBC Finance</span>12-22 01:08 UTC · Small businesses are betting against their own losses. Here’s how it could pay off</div>
+  </li>
+  <li>
+    <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxOTFVGOGVDYXZhRzlrdjFETHJabGF6SVRrLVFTNjBIWE1jUkotLXo5eXRHQWtvbndteFlSci1oRkNScWlrQkh4cjNJZ2xGVTFDWUJwTHJaeWNJYTdsNGdrRDJnTWJGNDU1RHBWTmlSNXVPNU1HVUtqbFUxOWZha3JkZHBkblNtZ25EazgyS3lRN3NrUjZqVW1OUE5jYW1pQQ?oc=5" target="_blank" rel="noopener">Why Nvidia Stock Dropped on Tuesday - Yahoo Finance</a>
+    <div class="sub"><span class="tag">Reuters</span>12-22 15:47 UTC · Why Nvidia Stock Dropped on Tuesday - Yahoo Finance</div>
+  </li>
+  <li>
+    <a href="https://www.cnbc.com/2026/12/22/comcast-brian-roberts-versant-stake-len-blavatnik.html" target="_blank" rel="noopener">Comcast co-CEO Brian Roberts to sell Versant stake to investor Len Blavatnik</a>
+    <div class="sub"><span class="tag">CNBC</span>12-22 15:46 UTC · Comcast co-CEO Brian Roberts to sell Versant stake to investor Len Blavatnik</div>
+  </li>
+  <li>
+    <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxPd2FDNmw4X3o1dkozdkt3ZWczZDA0QzVUQ1FEX2dVLVVuaDVrZzdHSmZfQThkRFBFaGY3dXA3RUZwcFVzVnN0OFlxaWFJWlFPRjdKeXNSYU1zTENwTWtpRHdwN1FkbE1FMHloYVkxVFdCY3JJRmlSLWp3UF8yUjZ3aGdqZkV0V191c3IzbmpkaE9pUTNJQzV3NXpEczVsQzNOSG9ieUJTZ3RGXzR1QWw3c1FEODg?oc=5" target="_blank" rel="noopener">US consumer confidence falls in December amid stock market selloff - Reuters</a>
+    <div class="sub"><span class="tag">Reuters</span>12-22 15:44 UTC · US consumer confidence falls in December amid stock market selloff - Reuters</div>
+  </li>
+  <li>
+    <a href="https://www.cnbc.com/2026/12/22/us-iran-war-trump-defense-bill-hormuz.html" target="_blank" rel="noopener">Trump says Democrats gave Iran a &#39;Hope Certificate&#39; after Senate defense bill vote</a>
+    <div class="sub"><span class="tag">CNBC</span>12-22 14:59 UTC · Trump says Democrats gave Iran a &#39;Hope Certificate&#39; after Senate defense bill vote</div>
+  </li>
+  <li>
+    <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxQZnFacjdzYl8tblhPbzRrV01ZbjM3dDNiTG1tZ0kyM3Z4RVlQMGpQQkM1VnBORVF4Z0FhOGZEdm5BTE1DWURtX1dJTXdoMHZBTjg2bk1rRllCVUliZEpQNlpISW95MHJKa3IyTEtRdVg5eGdJSzBqdncwYU9ILWpnOUlPLWItaHh3dmtma1UybnVRQQ?oc=5" target="_blank" rel="noopener">Down 50% This Year, Is Nike the Best Value Stock to Buy Now? - Yahoo Finance</a>
+    <div class="sub"><span class="tag">Reuters</span>12-22 15:43 UTC · Down 50% This Year, Is Nike the Best Value Stock to Buy Now? - Yahoo Finance</div>
+  </li>
+  <li>
+    <a href="https://www.cnbc.com/2026/12/21/spacex-trump-accounts.html" target="_blank" rel="noopener">SpaceX shares hit Trump Accounts on Monday, earlier than expected</a>
+    <div class="sub"><span class="tag">CNBC</span>12-22 14:56 UTC · SpaceX shares hit Trump Accounts on Monday, earlier than expected</div>
+  </li>
+</ul>
+</div>
+
+<h2>내 관심 종목 소식</h2>
+<div class="tnews">
+  <div class="tn">
+    <h3>애플<span class="sym">AAPL</span>
+      <span class="pc down">▼ -0.20%</span></h3>
+      <a href="https://www.trefis.com/stock/qcom/articles/637554/why-you-should-think-about-qualcomm-stock-differently-now/2026-12-22" target="_blank" rel="noopener">Why You Should Think About Qualcomm Stock Differently Now?
+        <span class="src">· Trefis</span></a>
+      <a href="https://247wallst.com/investing/2026/12/22/10000-in-apple-stock-vs-10000-in-spotify-which-could-be-worth-more-by-2030/" target="_blank" rel="noopener">$10,000 in Apple Stock vs. $10,000 in Spotify: Which Could Be Worth More by 2030?
+        <span class="src">· 24/7 Wall St.</span></a>
+  </div>
+  <div class="tn">
+    <h3>마이크로소프트<span class="sym">MSFT</span>
+      <span class="pc down">▼ -0.27%</span></h3>
+      <a href="https://finance.yahoo.com/technology/article/big-techs-ai-spending-kept-growing-this-year-chart-100000636.html" target="_blank" rel="noopener">Big Tech&#39;s AI spending kept growing this year: Chart
+        <span class="src">· Yahoo Finance</span></a>
+      <a href="https://www.trefis.com/stock/pltr/articles/637499/what-just-happened-to-pltr-stock/2026-12-22" target="_blank" rel="noopener">What Just Happened To PLTR Stock?
+        <span class="src">· Trefis</span></a>
+  </div>
+  <div class="tn">
+    <h3>엔비디아<span class="sym">NVDA</span>
+      <span class="pc down">▼ -4.25%</span></h3>
+      <a href="https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html" target="_blank" rel="noopener">Stock market today: Dow, S&amp;P 500, and Nasdaq slip as chip stock rally pauses
+        <span class="src">· Yahoo Finance</span></a>
+      <a href="https://finance.yahoo.com/video/will-the-buy-the-dip-strategy-still-work-in-2027-151216175.html" target="_blank" rel="noopener">Will the buy-the-dip strategy still work in 2027?
+        <span class="src">· Yahoo Finance Video</span></a>
+  </div>
+  <div class="tn">
+    <h3>알파벳<span class="sym">GOOGL</span>
+      <span class="pc down">▼ -0.59%</span></h3>
+      <a href="https://finance.yahoo.com/technology/article/elon-musk-just-answered-my-biggest-question-about-getting-free-spacex-stock-for-my-kids-155814076.html" target="_blank" rel="noopener">Elon Musk just answered my biggest question about getting free SpaceX stock for my kids
+        <span class="src">· Yahoo Finance</span></a>
+      <a href="https://247wallst.com/investing/2026/12/22/the-next-big-wave-of-ai-chips-says-morningstars-dave-sekera-about-broadcom-the-stock-just-fell-4-as-china-chip-curbs-hit-semiconductors/" target="_blank" rel="noopener">‘The Next Big Wave of AI Chips,’ Says Morningstar’s Dave Sekera About Broadcom. The Stock Just Fell 4% as China Chip Curbs Hit Semiconductors
+        <span class="src">· 24/7 Wall St.</span></a>
+  </div>
+  <div class="tn">
+    <h3>아마존<span class="sym">AMZN</span>
+      <span class="pc up">▲ +0.68%</span></h3>
+      <a href="https://finance.yahoo.com/video/major-us-grid-provider-warns-of-power-outages-to-come-what-to-know-143456323.html" target="_blank" rel="noopener">Major US grid provider warns of power outages to come: What to know
+        <span class="src">· Yahoo Finance Video</span></a>
+      <a href="https://finance.yahoo.com/technology/article/big-techs-ai-spending-kept-growing-this-year-chart-100000636.html" target="_blank" rel="noopener">Big Tech&#39;s AI spending kept growing this year: Chart
+        <span class="src">· Yahoo Finance</span></a>
+  </div>
+  <div class="tn">
+    <h3>메타<span class="sym">META</span>
+      <span class="pc up">▲ +1.32%</span></h3>
+      <a href="https://finance.yahoo.com/technology/article/big-techs-ai-spending-kept-growing-this-year-chart-100000636.html" target="_blank" rel="noopener">Big Tech&#39;s AI spending kept growing this year: Chart
+        <span class="src">· Yahoo Finance</span></a>
+      <a href="https://www.fool.com/investing/2026/12/22/meta-stock-has-jumped-11-in-7-trading-days-as-regulators-target-its-big-ai-bet-should-you-buy-now-or-wait/" target="_blank" rel="noopener">Meta Stock Has Jumped 11% in 7 Trading Days as Regulators Target Its Big AI Bet. Should You Buy Now or Wait?
+        <span class="src">· Motley Fool</span></a>
+  </div>
+  <div class="tn">
+    <h3>테슬라<span class="sym">TSLA</span>
+      <span class="pc down">▼ -1.07%</span></h3>
+      <a href="https://finance.yahoo.com/video/the-3-events-that-shaped-tesla-in-2026-135930499.html" target="_blank" rel="noopener">The 3 events that shaped Tesla in 2026
+        <span class="src">· Yahoo Finance Video</span></a>
+      <a href="https://finance.yahoo.com/technology/article/tesla-3-wild-events-that-defined-an-eventful-2026-110000016.html" target="_blank" rel="noopener">Tesla: 3 wild events that defined an eventful 2026
+        <span class="src">· Yahoo Finance</span></a>
+  </div>
+  <div class="tn">
+    <h3>브로드컴<span class="sym">AVGO</span>
+      <span class="pc down">▼ -4.34%</span></h3>
+      <a href="https://finance.yahoo.com/markets/article/nvidia-stock-leads-chip-sector-lower-as-house-passes-export-bill-135500219.html" target="_blank" rel="noopener">Nvidia stock sinks, leading the chip sector lower as export bill heads to Trump&#39;s desk
+        <span class="src">· Yahoo Finance</span></a>
+      <a href="https://www.trefis.com/stock/qcom/articles/637554/why-you-should-think-about-qualcomm-stock-differently-now/2026-12-22" target="_blank" rel="noopener">Why You Should Think About Qualcomm Stock Differently Now?
+        <span class="src">· Trefis</span></a>
+  </div>
+  <div class="tn">
+    <h3>TSMC<span class="sym">TSM</span>
+      <span class="pc down">▼ -4.26%</span></h3>
+      <a href="https://247wallst.com/investing/2026/12/22/the-next-big-wave-of-ai-chips-says-morningstars-dave-sekera-about-broadcom-the-stock-just-fell-4-as-china-chip-curbs-hit-semiconductors/" target="_blank" rel="noopener">‘The Next Big Wave of AI Chips,’ Says Morningstar’s Dave Sekera About Broadcom. The Stock Just Fell 4% as China Chip Curbs Hit Semiconductors
+        <span class="src">· 24/7 Wall St.</span></a>
+      <a href="https://finance.yahoo.com/markets/stocks/articles/tsmc-vs-broadcom-stock-setup-150326956.html" target="_blank" rel="noopener">TSMC vs. Broadcom stock setup analysis heading into 2027
+        <span class="src">· Investing.com</span></a>
+  </div>
+  <div class="tn">
+    <h3>팔란티어<span class="sym">PLTR</span>
+      <span class="pc down">▼ -1.30%</span></h3>
+      <a href="https://www.trefis.com/stock/pltr/articles/637499/what-just-happened-to-pltr-stock/2026-12-22" target="_blank" rel="noopener">What Just Happened To PLTR Stock?
+        <span class="src">· Trefis</span></a>
+      <a href="https://www.tikr.com/blog/michael-burry-the-ai-bubble-has-popped-hes-shorting-palantir-again-and-circling-anthropic?ref=yahoofinance&amp;tlnk=yf-261222-99vgc3hf" target="_blank" rel="noopener">Michael Burry: “The AI Bubble Has Popped.” He’s Shorting Palantir Again and Circling Anthropic
+        <span class="src">· TIKR</span></a>
+  </div>
+</div>
+
+<h2>오늘의 공부</h2>
+<div class="learn">
+  <div class="lc">
+    <span class="badge">주식 용어</span>
+    <h3>기준금리 인상 / 인하</h3>
+    <p>중앙은행이 돈을 빌리는 값을 올리거나 내리는 것입니다.</p>
+    <p class="why">금리를 올리면 대출이 비싸져 경기가 식고, 내리면 돈이 풀립니다. 주식에는 보통 인하가 우호적입니다.</p>
+  </div>
+  <div class="lc">
+    <span class="badge">투자 심리</span>
+    <h3>생존 편향</h3>
+    <p>성공한 사례만 남아 보이고 실패한 사례는 보이지 않는 현상입니다.</p>
+    <p class="why">‘10년 전에 이 주식 샀으면’ 이야기는 많지만, 같은 시기 사라진 회사들 이야기는 남지 않습니다.</p>
+  </div>
+</div>
+
+<section class="reflect book">
+  <div class="rlabel">내일의 기술 · 24 / 25</div>
+  <div class="bpart">6부 · 돈과 사회</div>
+  <h3 class="btitle">미래의 공격에 지금 대비하는 일</h3>
+  <div class="bsub">양자 이후의 암호로 옮겨가는 중</div>
+  <span class="bhorizon ">5~10년</span>
+  <div class="bbody">
+    <p>지금 인터넷을 지키는 암호의 상당수는 특정 수학 문제를 푸는 데 아주 오래 걸린다는 전제 위에 서 있다. 충분히 큰 양자컴퓨터는 그 전제를 무너뜨릴 수 있다.</p>
+    <p>그래서 이상한 일이 일어나고 있다. 그런 기계가 아직 없는데 대비가 먼저 시작됐다. 이유는 &#39;지금 훔쳐 두고 나중에 푼다&#39;는 시나리오 때문이다. 오늘 가로챈 암호문을 보관했다가 나중에 해독할 수 있다면, 지금 보내는 데이터도 위험하다.</p>
+    <p>미국 표준기관이 양자내성 암호 표준을 확정하면서 전환이 본격화됐다. 문제는 규모다. 은행, 통신, 정부, 사물인터넷 기기까지 세상의 거의 모든 암호를 바꿔야 한다. 기술보다 이행이 어려운 전형적인 사례다.</p>
+  </div>
+  <div class="bnotes">
+    <div class="bnote"><b>미래학자들의 시선</b><p>빌 조이는 오래전부터 기술 발전이 만드는 위험이 발전 속도보다 늦게 인식된다고 경고해 왔다. 이 사례는 드물게 인식이 먼저 온 경우다.</p></div>
+    <div class="bnote"><b>다르게 보는 시각</b><p>일부 전문가는 위협이 과장됐고 전환 비용이 과소평가됐다고 본다. 급하게 바꾼 암호가 오히려 새 취약점을 만들 수 있다는 지적도 있다.</p></div>
+    <div class="bnote"><b>어디에서 관찰되는가</b><p>사이버보안, 금융 IT, 통신, 정부·공공 시스템.</p></div>
+  </div>
+  <div class="bmore">
+    <a href="./book/ch24.html">이 이야기의 전체 버전 읽기 →</a>
+    <a class="tocol" href="./book/index.html">책 전체 목차 『지금에 모인 미래』</a>
+  </div>
+  <div class="bfoot">특정 종목·매매에 대한 이야기가 아닙니다. 흐름을 읽는 배경 지식으로 읽어주세요.</div>
+</section>
+
+<h2>수집 경고</h2>
+<div class="card warn"><ul><li>뉴스 피드 비어 있음 [Yahoo]</li><li>시세 조회 실패: 나스닥 종합</li><li>AI 요약 건너뜀 (ai.enabled=false 이거나 ANTHROPIC_API_KEY 없음)</li><li>텔레그램 전송 건너뜀 (TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID 없음)</li></ul></div>
+
+<footer>
+  <a class="archive" href="./archive.html">지난 브리핑 보기 →</a><br><br>
+  이 리포트는 공개된 시세·뉴스 데이터를 자동으로 수집해 정리한 <b>참고 자료</b>입니다.
+  투자 자문이나 매매 권유가 아니며, 데이터에 지연·누락·오류가 있을 수 있습니다.
+  투자 판단과 그 결과에 대한 책임은 이용자 본인에게 있습니다.<br>
+  데이터: Yahoo Finance / Finnhub / Alpha Vantage · 뉴스: RSS 피드
+</footer>
+
+</div>
+<button id="totop" class="totop" aria-label="맨 위로">↑</button>
+<script>
+  // 홈 화면 설치용 서비스워커. file:// 로 열었을 때는 조용히 건너뛴다.
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("./sw.js").catch(function () {});
+  }
+
+  // --- 섹션 바로가기: h2 를 훑어 상단 고정 칩 내비를 만든다 ---
+  (function () {
+    var nav = document.getElementById("snav");
+    var heads = document.querySelectorAll("h2");
+    heads.forEach(function (h, i) {
+      var label = h.childNodes[0].textContent.trim();
+      if (!label) return;
+      h.id = "s" + i;
+      var a = document.createElement("a");
+      a.href = "#s" + i;
+      a.textContent = label;
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        h.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      nav.appendChild(a);
+    });
+    // 스크롤 위치에 따라 현재 섹션 강조
+    var links = nav.querySelectorAll("a");
+    function mark() {
+      var y = window.scrollY + 90, cur = 0;
+      heads.forEach(function (h, i) { if (h.offsetTop <= y) cur = i; });
+      links.forEach(function (a, i) { a.classList.toggle("cur", i === cur); });
+    }
+    window.addEventListener("scroll", mark, { passive: true });
+    mark();
+  })();
+
+  // --- 맨 위로 버튼 ---
+  (function () {
+    var btn = document.getElementById("totop");
+    window.addEventListener("scroll", function () {
+      btn.classList.toggle("show", window.scrollY > 600);
+    }, { passive: true });
+    btn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  })();
+
+  // --- 앱 설치 버튼: 브라우저가 설치 가능하다고 알려줄 때만 나타난다 ---
+  (function () {
+    var deferred = null;
+    var btn = document.getElementById("install-btn");
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferred = e;
+      btn.hidden = false;
+    });
+    btn.addEventListener("click", function () {
+      if (!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.then(function () { btn.hidden = true; deferred = null; });
+    });
+    window.addEventListener("appinstalled", function () { btn.hidden = true; });
+  })();
+</script>
+</body>
+</html>
